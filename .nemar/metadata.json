@@ -1,9 +1,9 @@
 {
   "version": "2.0",
-  "pipeline_stage": "validated",
+  "pipeline_stage": "enriched",
   "title": "Dareplane proof of concept: STN LFP, ECoG and EOG during the CopyDraw task with open- and closed-loop DBS (1 Parkinson's disease patient)",
-  "description": "Intracranial recordings from one Parkinson's disease patient with externalised bilateral subthalamic DBS leads and an epidural ECoG strip over left primary motor cortex. Data were acquired on days 2-4 after implantation while the patient performed the CopyDraw task with DBS off, with continuous open-loop DBS, and with closed-loop adaptive DBS run on the Dareplane platform. The dataset serves as a proof of concept for the Dareplane modular open-source BCI software platform and includes STN LFP, ECoG, EOG and stimulation/port event markers.",
-  "methods_description": "Neuro Omega recordings at 22 kHz of 16 STN LFP channels (Boston Scientific Vercise directional leads), 4 epidural ECoG contacts over left M1 and 4 EOG channels during the CopyDraw task. Conditions were DBS off, open-loop DBS on, and closed-loop adaptive DBS (day 4). ECoG was referenced to the left earlobe, DBS recordings to the left mastoid, with ground on the right mastoid. Events come from the Neuro Omega hardware port and stimulation marker channels.",
+  "description": "Intracranial recordings from one Parkinson's disease patient with externalised bilateral subthalamic DBS leads and an epidural ECoG strip over left primary motor cortex, recorded on days 2-4 after implantation. The patient performed the CopyDraw task with DBS off, with continuous open-loop DBS, and with closed-loop adaptive DBS run on the Dareplane platform. The dataset serves as a proof of concept for the Dareplane open-source BCI software platform and includes STN LFP, ECoG, and EOG channels with stimulation and port event markers. Caveat: LFP channels reach the int16 limits (saturation) with and without stimulation (up to about 4% of samples per channel); channels at the limit for more than 10% of a run are marked bad in channels.tsv (all ECoG/EOG in day-4 run-01, and LFP_5/LFP_8 in the day-4 closed-loop runs).",
+  "methods_description": "Neuro Omega system recordings at 22 kHz of 16 STN LFP contacts (Boston Scientific Vercise directional leads), 4 epidural ECoG contacts over left M1, and 4 EOG channels, during the CopyDraw task. Conditions were DBS off, open-loop DBS on, and closed-loop adaptive DBS (day 4). Events come from the Neuro Omega hardware port and stimulation marker channels. Raw int16 counts were converted to BIDS-iEEG BrainVision format.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -39,13 +39,19 @@
       "term": "closed-loop adaptive DBS"
     },
     {
-      "term": "CopyDraw"
+      "term": "CopyDraw task"
+    },
+    {
+      "term": "iEEG"
     },
     {
       "term": "Dareplane"
     },
     {
       "term": "brain-computer interface"
+    },
+    {
+      "term": "EOG"
     }
   ],
   "related_identifiers": [
@@ -74,7 +80,8 @@
       "award_title": "Dareplane collaboration project"
     },
     {
-      "funder_name": "Dutch Brain Foundation"
+      "funder_name": "Dutch Brain Foundation",
+      "award_title": "Dareplane collaboration project"
     },
     {
       "funder_name": "Deutsche Forschungsgemeinschaft",
@@ -108,8 +115,7 @@
     ".vhdr",
     ".vmrk",
     ".xdf",
-    ".yaml",
-    ".yml"
+    ".yaml"
   ],
-  "source_hash": "f5ccb51f04f4bb9e9dad4a8f2eecbff70ce10525267ab6667a05253b338dbd8f"
+  "source_hash": "6560d17999e835fff80c73c60e5a9e4f6ce603641779920d4068ab4cb9461e3f"
 }
