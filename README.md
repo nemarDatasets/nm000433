@@ -66,3 +66,12 @@ No names or hospital identifiers were found. Dates were reduced to year and mont
 the export date in the .mat text headers and date strings in the XDF headers/marker strings and text files
 (see PRIVACY_CHANGES.tsv). The BrainVision marker files already carry the placeholder date 1900-01-01. Age, sex and
 handedness are those published in the paper.
+
+## Channels at the int16 limit (version 1.0.3)
+
+This section corrects the text above; the text above is kept as published.
+
+LFP channels reach the int16 limits with and without stimulation (up to 3.9% of samples per channel with DBS off,
+4.3% with open-loop DBS on); counts per channel are in code/conversion_report.json. Channels at |count| >= 32000 for
+more than 10% of a run are marked `bad` in channels.tsv: all ECoG/EOG in day-4 run-01 (98.7%) and LFP_5/LFP_8 in
+the 9 day-4 closed-loop runs (17.1-92.7%).
